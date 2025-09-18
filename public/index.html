@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="app.title">TurboPi Scratch Programming</title>
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#4C97FF">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="TurboPi">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="A web-based Scratch-like programming interface for controlling the TurboPi robot">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="socketio-client/socket.io.min.js"></script>
+    <script src="blockly/blockly_compressed.js"></script>
+    <script src="blockly/blocks_compressed.js"></script>
+    <script src="blockly/javascript_compressed.js"></script>
+    <script src="blockly/msg/en.js" data-blockly-messages="en"></script>
+    <script src="i18n.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 data-i18n="header.title">🤖 TurboPi Scratch Programming</h1>
+            <div class="controls">
+                <button id="runBtn" class="btn btn-primary" data-i18n="header.runCode">▶️ Run Code</button>
+                <button id="stopBtn" class="btn btn-danger" data-i18n="header.stop">⏹️ Stop</button>
+                <button id="clearBtn" class="btn btn-secondary" data-i18n="header.clear">🗑️ Clear</button>
+                
+                <div class="language-selector">
+                    <label for="languageSelect" data-i18n="header.language">🌐 Language</label>
+                    <select id="languageSelect" class="language-select">
+                        <option value="en">🇺🇸 English</option>
+                        <option value="sk">🇸🇰 Slovenčina</option>
+                    </select>
+                </div>
+                
+                <div class="connection-status" id="connectionStatus">
+                    <span class="status-indicator" id="statusIndicator"></span>
+                    <span id="statusText" data-i18n="header.connecting">Connecting...</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="workspace-container">
+                <div class="workspace-header">
+                    <h3 data-i18n="workspace.title">Block Programming</h3>
+                    <div class="workspace-controls">
+                        <button id="saveBtn" class="btn btn-sm" data-i18n="workspace.save">💾 Save</button>
+                        <button id="loadBtn" class="btn btn-sm" data-i18n="workspace.load">📁 Load</button>
+                    </div>
+                </div>
+                <div id="blocklyDiv" class="blockly-workspace"></div>
+            </div>
+
+            <div class="sidebar">
+                <div class="panel">
+                    <h3 data-i18n="sidebar.robotStatus">🎛️ Robot Status</h3>
+                    <div id="robotStatus" class="status-grid">
+                        <div class="status-item">
+                            <label data-i18n="sidebar.battery">Battery:</label>
+                            <span id="battery">--</span>
+                        </div>
+                        <div class="status-item">
+                            <label data-i18n="sidebar.camera">Camera:</label>
+                            <span id="camera">--</span>
+                        </div>
+                        <div class="status-item">
+                            <label data-i18n="sidebar.motors">Motors:</label>
+                            <span id="motors">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3 data-i18n="sidebar.sensors">📊 Sensors</h3>
+                    <div id="sensorData" class="sensor-grid">
+                        <div class="sensor-item">
+                            <label data-i18n="sidebar.ultrasonic">Ultrasonic:</label>
+                            <span id="ultrasonic">-- cm</span>
+                        </div>
+                        <div class="sensor-item">
+                            <label data-i18n="sidebar.lineFollower">Line Follower:</label>
+                            <div id="lineFollower">
+                                <span class="line-sensor" id="line0">◯</span>
+                                <span class="line-sensor" id="line1">◯</span>
+                                <span class="line-sensor" id="line2">◯</span>
+                                <span class="line-sensor" id="line3">◯</span>
+                            </div>
+                        </div>
+                        <div class="sensor-item">
+                            <label data-i18n="sidebar.cameraView">Camera View:</label>
+                            <div id="cameraView" class="camera-container">
+                                <div class="camera-placeholder" data-i18n="sidebar.cameraPlaceholder">📷 Camera feed will appear here</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3 data-i18n="sidebar.console">📝 Console</h3>
+                    <div id="console" class="console">
+                        <div class="console-line" data-i18n="console.ready">Ready to program TurboPi robot...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <xml xmlns="https://developers.google.com/blockly/xml" id="toolbox" style="display: none">
+        <category name="🎯 Motion" colour="#4C97FF" data-i18n-category="blocks.categories.motion">
+            <block type="turbopi_move_forward"></block>
+            <block type="turbopi_move_backward"></block>
+            <block type="turbopi_move_left"></block>
+            <block type="turbopi_move_right"></block>
+            <block type="turbopi_rotate_left"></block>
+            <block type="turbopi_rotate_right"></block>
+            <block type="turbopi_stop"></block>
+            <block type="turbopi_set_speed"></block>
+            <block type="turbopi_move_distance"></block>
+        </category>
+        
+        <category name="📷 Camera" colour="#FF6680" data-i18n-category="blocks.categories.camera">
+            <block type="turbopi_camera_up"></block>
+            <block type="turbopi_camera_down"></block>
+            <block type="turbopi_camera_left"></block>
+            <block type="turbopi_camera_right"></block>
+            <block type="turbopi_camera_center"></block>
+            <block type="turbopi_detect_color"></block>
+            <block type="turbopi_track_object"></block>
+        </category>
+        
+        <category name="🔍 Sensors" colour="#FF9500" data-i18n-category="blocks.categories.sensors">
+            <block type="turbopi_read_ultrasonic"></block>
+            <block type="turbopi_read_line_follower"></block>
+            <block type="turbopi_detect_obstacle"></block>
+            <block type="turbopi_read_battery"></block>
+        </category>
+        
+        <category name="💡 LEDs" colour="#FFBF00" data-i18n-category="blocks.categories.leds">
+            <block type="turbopi_led_on"></block>
+            <block type="turbopi_led_off"></block>
+            <block type="turbopi_led_color"></block>
+            <block type="turbopi_led_blink"></block>
+        </category>
+        
+        <category name="⏱️ Control" colour="#5CB85C" data-i18n-category="blocks.categories.control">
+            <block type="controls_if"></block>
+            <block type="controls_repeat_ext"></block>
+            <block type="controls_whileUntil"></block>
+            <block type="turbopi_wait"></block>
+        </category>
+        
+        <category name="🔢 Logic & Math" colour="#5C68A6" data-i18n-category="blocks.categories.logic">
+            <block type="logic_compare"></block>
+            <block type="logic_operation"></block>
+            <block type="logic_boolean"></block>
+            <block type="math_number"></block>
+            <block type="math_arithmetic"></block>
+        </category>
+        
+        <category name="📝 Variables" colour="#FF6680" custom="VARIABLE" data-i18n-category="blocks.categories.variables"></category>
+    </xml>
+
+    <!-- File Browser Modal -->
+    <div id="fileBrowserModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle" data-i18n="fileBrowser.title">Program Files</h3>
+                <span class="close" id="modalClose">&times;</span>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Save Mode -->
+                <div id="saveMode" class="file-mode">
+                    <div class="input-group">
+                        <label for="programName" data-i18n="fileBrowser.programName">Program Name:</label>
+                        <input type="text" id="programName" placeholder="Enter program name">
+                    </div>
+                </div>
+                
+                <!-- File List -->
+                <div class="file-list-container">
+                    <h4 data-i18n="fileBrowser.savedPrograms">Saved Programs:</h4>
+                    <div id="fileList" class="file-list">
+                        <div class="no-files" data-i18n="fileBrowser.noFiles">No saved programs found</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button id="modalAction" class="btn btn-primary" data-i18n="fileBrowser.save">Save</button>
+                <button id="modalCancel" class="btn btn-secondary" data-i18n="fileBrowser.cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="turbopi-blocks.js"></script>
+    <script src="turbopi-blocks-i18n.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

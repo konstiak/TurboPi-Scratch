@@ -1,0 +1,19 @@
+{
+  "name": "scratch-webapp",
+  "version": "1.0.0",
+  "description": "A web-based Scratch-like programming interface for controlling the TurboPi robot on Raspberry Pi 4. This application provides an intuitive block-based programming environment accessible through any web browser on your local network.",
+  "main": "index.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "blockly": "^12.3.0",
+    "socket.io-client": "^4.8.1"
+  }
+}

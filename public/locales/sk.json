@@ -1,0 +1,228 @@
+{
+  "app": {
+    "title": "TurboPi Scratch Programovanie",
+    "subtitle": "Blokové programovacie rozhranie pre robota"
+  },
+  "header": {
+    "title": "🤖 TurboPi Scratch Programovanie",
+    "runCode": "▶️ Spustiť Kód",
+    "stop": "⏹️ Zastaviť",
+    "clear": "🗑️ Vymazať",
+    "language": "🌐 Jazyk",
+    "connecting": "Pripájam sa...",
+    "connected": "Pripojený",
+    "disconnected": "Odpojený"
+  },
+  "workspace": {
+    "title": "Blokové Programovanie",
+    "save": "💾 Uložiť",
+    "load": "📁 Načítať",
+    "clearConfirm": "Ste si istí, že chcete vymazať všetky bloky?"
+  },
+  "sidebar": {
+    "robotStatus": "🎛️ Stav Robota",
+    "sensors": "📊 Senzory",
+    "console": "📝 Konzola",
+    "battery": "Batéria:",
+    "camera": "Kamera:",
+    "motors": "Motory:",
+    "ultrasonic": "Ultrazvuk:",
+    "lineFollower": "Sledovač Čiary:",
+    "cameraView": "Pohľad Kamery:",
+    "cameraPlaceholder": "📷 Tu sa zobrazí obraz z kamery"
+  },
+  "console": {
+    "ready": "Pripravený na programovanie TurboPi robota...",
+    "executing": "Vykonávam program robota...",
+    "completed": "Program úspešne dokončený",
+    "stopped": "Program zastavený",
+    "cleared": "Pracovný priestor vymazaný",
+    "saved": "Projekt úspešne uložený",
+    "loaded": "Projekt načítaný:",
+    "failed": "Nepodarilo sa načítať projekt:",
+    "noBlocks": "Žiadne bloky na vykonanie",
+    "notConnected": "Nepripojený k robotovi",
+    "alreadyRunning": "Kód už beží"
+  },
+  "blocks": {
+    "categories": {
+      "motion": "🎯 Pohyb",
+      "camera": "📷 Kamera", 
+      "sensors": "🔍 Senzory",
+      "leds": "💡 LED Svetlá",
+      "control": "⏱️ Ovládanie",
+      "logic": "🔢 Logika a Matematika",
+      "variables": "📝 Premenné"
+    },
+    "motion": {
+      "moveForward": "pohyb dopredu",
+      "moveBackward": "pohyb dozadu",
+      "moveLeft": "pohyb doľava", 
+      "moveRight": "pohyb doprava",
+      "rotateLeft": "otočiť doľava",
+      "rotateRight": "otočiť doprava",
+      "stop": "zastaviť",
+      "setSpeed": "nastaviť rýchlosť na",
+      "percent": "%",
+      "move": "pohybuj sa",
+      "for": "na",
+      "cm": "cm",
+      "directions": {
+        "forward": "dopredu",
+        "backward": "dozadu", 
+        "left": "doľava",
+        "right": "doprava"
+      }
+    },
+    "camera": {
+      "lookUp": "kamera pohľad hore",
+      "lookDown": "kamera pohľad dole", 
+      "lookLeft": "kamera pohľad doľava",
+      "lookRight": "kamera pohľad doprava",
+      "center": "kamera na stred",
+      "detectColor": "rozoznaj farbu",
+      "trackObject": "sleduj objekt",
+      "colors": {
+        "red": "červená",
+        "green": "zelená",
+        "blue": "modrá", 
+        "yellow": "žltá",
+        "any": "akákoľvek"
+      }
+    },
+    "sensors": {
+      "distance": "vzdialenosť (cm)",
+      "lineSensor": "senzor čiary", 
+      "obstacleDetected": "prekážka zistená do",
+      "batteryLevel": "úroveň batérie (%)",
+      "sensorPositions": {
+        "left": "ľavý",
+        "centerLeft": "stred-ľavý",
+        "centerRight": "stred-pravý", 
+        "right": "pravý"
+      }
+    },
+    "leds": {
+      "turnOn": "zapnúť LED",
+      "turnOff": "vypnúť LED",
+      "setColor": "nastaviť farbu LED na", 
+      "blink": "blikaj LED",
+      "times": "krát",
+      "colors": {
+        "red": "červená",
+        "green": "zelená", 
+        "blue": "modrá",
+        "yellow": "žltá",
+        "purple": "fialová",
+        "cyan": "tyrkysová",
+        "white": "biela"
+      }
+    },
+    "control": {
+      "wait": "čakaj",
+      "seconds": "sekúnd",
+      "repeat": "opakuj",
+      "times": "krát",
+      "do": "rob",
+      "if": "ak",
+      "then": "potom",
+      "else": "inak",
+      "while": "kým",
+      "until": "dokým nie",
+      "repeatWhile": "opakuj kým",
+      "repeatUntil": "opakuj dokým nie"
+    },
+    "time": {
+      "seconds": "sekúnd"
+    },
+    "logic": {
+      "and": "a",
+      "or": "alebo",
+      "not": "nie",
+      "true": "pravda",
+      "false": "nepravda",
+      "compare": {
+        "equals": "=",
+        "notEquals": "≠",
+        "less": "<",
+        "lessOrEqual": "≤",
+        "greater": ">",
+        "greaterOrEqual": "≥"
+      }
+    },
+    "math": {
+      "number": "číslo",
+      "add": "+",
+      "subtract": "-",
+      "multiply": "×",
+      "divide": "÷",
+      "random": "náhodné"
+    },
+    "variables": {
+      "createVariable": "vytvoriť premennú",
+      "setVariable": "nastaviť",
+      "to": "na",
+      "getVariable": "premenná"
+    },
+    "tooltips": {
+      "moveForward": "Pohybuj TurboPi robotom dopredu",
+      "moveBackward": "Pohybuj TurboPi robotom dozadu", 
+      "moveLeft": "Pohybuj TurboPi robotom doľava (bočne)",
+      "moveRight": "Pohybuj TurboPi robotom doprava (bočne)",
+      "rotateLeft": "Otáčaj TurboPi robotom doľava", 
+      "rotateRight": "Otáčaj TurboPi robotom doprava",
+      "stop": "Zastav všetky pohyby robota",
+      "setSpeed": "Nastav rýchlosť pohybu robota (0-100%)",
+      "moveDistance": "Pohybuj sa v určenom smere na konkrétnu vzdialenosť",
+      "cameraUp": "Nakloň kameru hore",
+      "cameraDown": "Nakloň kameru dole", 
+      "cameraLeft": "Otáčaj kameru doľava",
+      "cameraRight": "Otáčaj kameru doprava",
+      "cameraCenter": "Vycentruj pozíciu kamery", 
+      "detectColor": "Rozoznaj či je viditeľná určená farba",
+      "trackObject": "Začni sledovanie rozpoznaných objektov",
+      "ultrasonic": "Prečítaj vzdialenosť zo ultrazvukového senzora v centimetroch",
+      "lineFollower": "Prečítaj senzor sledovania čiary (true = čiara rozpoznaná)", 
+      "obstacleDetected": "Skontroluj či je prekážka v určenej vzdialenosti",
+      "batteryLevel": "Prečítaj percentuálnu úroveň batérie",
+      "ledOn": "Zapni LED svetlá robota",
+      "ledOff": "Vypni LED svetlá robota", 
+      "ledColor": "Nastav farbu LED",
+      "ledBlink": "Blikaj LED určený počet krát",
+      "wait": "Čakaj určený počet sekúnd"
+    }
+  },
+  "status": {
+    "moving": {
+      "forward": "Pohyb Dopredu",
+      "backward": "Pohyb Dozadu",
+      "left": "Pohyb Doľava", 
+      "right": "Pohyb Doprava",
+      "rotatingLeft": "Otáčanie Doľava",
+      "rotatingRight": "Otáčanie Doprava",
+      "stopped": "Zastavený"
+    },
+    "camera": {
+      "ready": "Pripravená",
+      "testMode": "Testovací Režim"
+    }
+  },
+  "fileBrowser": {
+    "title": "Súbory Programov",
+    "programName": "Názov Programu:",
+    "savedPrograms": "Uložené Programy:",
+    "noFiles": "Neboli nájdené žiadne uložené programy",
+    "save": "Uložiť",
+    "load": "Načítať",
+    "cancel": "Zrušiť",
+    "delete": "Vymazať",
+    "saveTitle": "Uložiť Program",
+    "loadTitle": "Načítať Program",
+    "confirmDelete": "Ste si istí, že chcete vymazať tento program?",
+    "nameRequired": "Prosím zadajte názov programu",
+    "selectFile": "Prosím vyberte súbor na načítanie",
+    "saveSuccess": "Program úspešne uložený",
+    "loadSuccess": "Program úspešne načítaný",
+    "deleteSuccess": "Program úspešne vymazaný"
+  }
+}

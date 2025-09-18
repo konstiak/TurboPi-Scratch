@@ -1,0 +1,228 @@
+{
+  "app": {
+    "title": "TurboPi Scratch Programming",
+    "subtitle": "Block-based robot programming interface"
+  },
+  "header": {
+    "title": "🤖 TurboPi Scratch Programming",
+    "runCode": "▶️ Run Code",
+    "stop": "⏹️ Stop",
+    "clear": "🗑️ Clear",
+    "language": "🌐 Language",
+    "connecting": "Connecting...",
+    "connected": "Connected",
+    "disconnected": "Disconnected"
+  },
+  "workspace": {
+    "title": "Block Programming",
+    "save": "💾 Save",
+    "load": "📁 Load",
+    "clearConfirm": "Are you sure you want to clear all blocks?"
+  },
+  "sidebar": {
+    "robotStatus": "🎛️ Robot Status",
+    "sensors": "📊 Sensors",
+    "console": "📝 Console",
+    "battery": "Battery:",
+    "camera": "Camera:",
+    "motors": "Motors:",
+    "ultrasonic": "Ultrasonic:",
+    "lineFollower": "Line Follower:",
+    "cameraView": "Camera View:",
+    "cameraPlaceholder": "📷 Camera feed will appear here"
+  },
+  "console": {
+    "ready": "Ready to program TurboPi robot...",
+    "executing": "Executing robot program...",
+    "completed": "Program completed successfully",
+    "stopped": "Program stopped",
+    "cleared": "Workspace cleared",
+    "saved": "Project saved successfully",
+    "loaded": "Project loaded:",
+    "failed": "Failed to load project:",
+    "noBlocks": "No blocks to execute",
+    "notConnected": "Not connected to robot",
+    "alreadyRunning": "Code is already running"
+  },
+  "blocks": {
+    "categories": {
+      "motion": "🎯 Motion",
+      "camera": "📷 Camera", 
+      "sensors": "🔍 Sensors",
+      "leds": "💡 LEDs",
+      "control": "⏱️ Control",
+      "logic": "🔢 Logic & Math",
+      "variables": "📝 Variables"
+    },
+    "motion": {
+      "moveForward": "move forward",
+      "moveBackward": "move backward",
+      "moveLeft": "move left", 
+      "moveRight": "move right",
+      "rotateLeft": "rotate left",
+      "rotateRight": "rotate right",
+      "stop": "stop",
+      "setSpeed": "set speed to",
+      "percent": "%",
+      "move": "move",
+      "for": "for",
+      "cm": "cm",
+      "directions": {
+        "forward": "forward",
+        "backward": "backward", 
+        "left": "left",
+        "right": "right"
+      }
+    },
+    "camera": {
+      "lookUp": "camera look up",
+      "lookDown": "camera look down", 
+      "lookLeft": "camera look left",
+      "lookRight": "camera look right",
+      "center": "camera center",
+      "detectColor": "detect color",
+      "trackObject": "track object",
+      "colors": {
+        "red": "red",
+        "green": "green",
+        "blue": "blue", 
+        "yellow": "yellow",
+        "any": "any"
+      }
+    },
+    "sensors": {
+      "distance": "distance (cm)",
+      "lineSensor": "line sensor", 
+      "obstacleDetected": "obstacle detected within",
+      "batteryLevel": "battery level (%)",
+      "sensorPositions": {
+        "left": "left",
+        "centerLeft": "center-left",
+        "centerRight": "center-right", 
+        "right": "right"
+      }
+    },
+    "leds": {
+      "turnOn": "turn LED on",
+      "turnOff": "turn LED off",
+      "setColor": "set LED color to", 
+      "blink": "blink LED",
+      "times": "times",
+      "colors": {
+        "red": "red",
+        "green": "green", 
+        "blue": "blue",
+        "yellow": "yellow",
+        "purple": "purple",
+        "cyan": "cyan",
+        "white": "white"
+      }
+    },
+    "control": {
+      "wait": "wait",
+      "seconds": "seconds",
+      "repeat": "repeat",
+      "times": "times",
+      "do": "do",
+      "if": "if",
+      "then": "then",
+      "else": "else",
+      "while": "while",
+      "until": "until",
+      "repeatWhile": "repeat while",
+      "repeatUntil": "repeat until"
+    },
+    "time": {
+      "seconds": "seconds"
+    },
+    "logic": {
+      "and": "and",
+      "or": "or",
+      "not": "not",
+      "true": "true",
+      "false": "false",
+      "compare": {
+        "equals": "=",
+        "notEquals": "≠",
+        "less": "<",
+        "lessOrEqual": "≤",
+        "greater": ">",
+        "greaterOrEqual": "≥"
+      }
+    },
+    "math": {
+      "number": "number",
+      "add": "+",
+      "subtract": "-",
+      "multiply": "×",
+      "divide": "÷",
+      "random": "random"
+    },
+    "variables": {
+      "createVariable": "create variable",
+      "setVariable": "set",
+      "to": "to",
+      "getVariable": "variable"
+    },
+    "tooltips": {
+      "moveForward": "Move the TurboPi robot forward",
+      "moveBackward": "Move the TurboPi robot backward", 
+      "moveLeft": "Move the TurboPi robot left (strafe)",
+      "moveRight": "Move the TurboPi robot right (strafe)",
+      "rotateLeft": "Rotate the TurboPi robot left", 
+      "rotateRight": "Rotate the TurboPi robot right",
+      "stop": "Stop all robot movement",
+      "setSpeed": "Set robot movement speed (0-100%)",
+      "moveDistance": "Move in specified direction for a specific distance",
+      "cameraUp": "Tilt camera up",
+      "cameraDown": "Tilt camera down", 
+      "cameraLeft": "Pan camera left",
+      "cameraRight": "Pan camera right",
+      "cameraCenter": "Center camera position", 
+      "detectColor": "Detect if specified color is visible",
+      "trackObject": "Start tracking detected objects",
+      "ultrasonic": "Read ultrasonic sensor distance in centimeters",
+      "lineFollower": "Read line follower sensor (true = line detected)", 
+      "obstacleDetected": "Check if obstacle is within specified distance",
+      "batteryLevel": "Read battery level percentage",
+      "ledOn": "Turn on robot LEDs",
+      "ledOff": "Turn off robot LEDs", 
+      "ledColor": "Set LED color",
+      "ledBlink": "Blink LED specified number of times",
+      "wait": "Wait for specified seconds"
+    }
+  },
+  "status": {
+    "moving": {
+      "forward": "Moving Forward",
+      "backward": "Moving Backward",
+      "left": "Moving Left", 
+      "right": "Moving Right",
+      "rotatingLeft": "Rotating Left",
+      "rotatingRight": "Rotating Right",
+      "stopped": "Stopped"
+    },
+    "camera": {
+      "ready": "Ready",
+      "testMode": "Test Mode"
+    }
+  },
+  "fileBrowser": {
+    "title": "Program Files",
+    "programName": "Program Name:",
+    "savedPrograms": "Saved Programs:",
+    "noFiles": "No saved programs found",
+    "save": "Save",
+    "load": "Load",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "saveTitle": "Save Program",
+    "loadTitle": "Load Program",
+    "confirmDelete": "Are you sure you want to delete this program?",
+    "nameRequired": "Please enter a program name",
+    "selectFile": "Please select a file to load",
+    "saveSuccess": "Program saved successfully",
+    "loadSuccess": "Program loaded successfully",
+    "deleteSuccess": "Program deleted successfully"
+  }
+}
